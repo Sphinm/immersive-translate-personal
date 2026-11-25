@@ -42,6 +42,8 @@ https://github.com/user-attachments/assets/72c44fe7-de0a-42f9-ad19-4ff3de9a7d30
 
 ## 本地自用构建（本机定制）
 
+私人仓库：[github.com/Sphinm/immersive-translate-personal](https://github.com/Sphinm/immersive-translate-personal)（仅含补丁与文档，不含 `dist`/`output`）。
+
 本目录在官方 Release 之上做了自用补丁（`src/scripts/`、`src/overrides/`）。**日常加载的是 `output/chrome`，不是 `dist/`**（`dist` 已弃用，可不保留）。
 
 ### 目录约定
