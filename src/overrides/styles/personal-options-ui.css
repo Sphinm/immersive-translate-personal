@@ -1,0 +1,25 @@
+/* 自用：隐藏增长/登录/旧版/安装 App 等 UI */
+#legacy-fallback {
+  display: none !important;
+}
+
+.settings-v2-sidebar-links,
+.settings-v2-directory-links {
+  display: none !important;
+}
+
+.settings-v2-install-app,
+a.settings-v2-install-app,
+.settings-v2-directory-legacy,
+a.settings-v2-directory-legacy {
+  display: none !important;
+}
+
+.settings-v2-directory-account,
+.settings-v2-account-identity,
+.settings-v2-account-promo,
+[class*="login-gift"],
+[class*="quota-gift"],
+[class*="reward-center"] {
+  display: none !important;
+}

@@ -1,0 +1,11 @@
+/* 自用弹窗：登录/广告/试用条兜底隐藏 */
+.ad-banner-container,
+.imt-ad-banner,
+.imt-message-center-popup-card,
+.upgrade-pro,
+.upgrade-tips,
+.trial-pro-container,
+.activity-tips,
+.imt-login-ai-quota-gift-modal {
+  display: none !important;
+}

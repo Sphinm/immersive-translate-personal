@@ -1,0 +1,10 @@
+{
+  "serviceId": "custom-ai",
+  "auth": {
+    "APIKEY": "在此填写你的 API Key",
+    "apiUrl": "https://你的网关/v1/chat/completions"
+  },
+  "config": {
+    "translationService": "custom-ai"
+  }
+}
