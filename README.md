@@ -1,71 +1,57 @@
-# 沉浸式翻译 · Immersive Translate
+# 沉浸式翻译 · 自用 Chrome 构建
 
-让外文阅读更轻松的双语翻译工具。
+在官方 **Chrome Release 包** 上打补丁，生成仅本地使用的扩展目录 `output/chrome`（扩展名：**Immersive Translate**，版本自 `1.0.0` 起独立编号）。
 
-沉浸式翻译在网页中同时呈现原文与译文，保留阅读上下文，帮助你阅读外文资讯、论文和学习资料。支持网页、PDF、电子书、视频字幕、图片与漫画翻译，并可按需选择多种翻译服务。
+- 私人仓库：[github.com/Sphinm/immersive-translate-personal](https://github.com/Sphinm/immersive-translate-personal)
+- 本仓含 `src/` 补丁与说明，以及可下载的 **`vendor/Immersive-Translate-*.zip`**；**不含**官方源码，**不含**本机构建目录 `output/`
 
-[**安装沉浸式翻译**](https://immersivetranslate.com/docs/installation/) · [使用文档](https://immersivetranslate.com/docs/) · [版本下载](https://github.com/immersive-translate/immersive-translate/releases) · [问题反馈](https://github.com/immersive-translate/immersive-translate/issues)
+## 和官方产品的关系
 
-## 介绍视频
+| | 官方 | 本仓库 |
+|---|------|--------|
+| 产品 | [沉浸式翻译](https://immersivetranslate.com/) | 同一产品的**自用衍生包** |
+| 代码 | 闭源；[Release 仓](https://github.com/immersive-translate/immersive-translate) 发布 ZIP | 仅维护补丁脚本，不 fork 源码 |
+| 安装 | [商店 / 官方安装说明](https://immersivetranslate.com/docs/installation/) | 下载 **`vendor/Immersive-Translate-*.zip`** 解压后加载，或本地构建 **`output/chrome`** |
+| 问题反馈 | [官方 Issues](https://github.com/immersive-translate/immersive-translate/issues) | 自用问题自行排查；产品 bug 仍走官方渠道 |
 
-https://github.com/user-attachments/assets/72c44fe7-de0a-42f9-ad19-4ff3de9a7d30
+**不是** GitHub 点 Fork 的那种仓库：没有共同 git 历史，不能给上游提 PR。流程是 **只读官方 ZIP → `build.sh` → 本地 `output/chrome`**。
 
-## 主要功能
+## 构建在做什么（概要）
 
-- **网页双语翻译**：支持整页、划词、鼠标悬停和输入框翻译。
-- **文档翻译**：支持 PDF、EPUB、TXT、HTML 和字幕文件，PDF 翻译可保留原有排版，方便对照阅读。
-- **视频与会议字幕**：支持在线视频双语字幕及部分会议平台的字幕翻译。
-- **图片与漫画翻译**：支持网页图片、本地图片及部分漫画网站。
-- **多种翻译服务**：按需选择翻译引擎或接入自定义 API；部分服务支持术语库、领域设置和上下文翻译。
+- 默认服务：`openai-custom`、谷歌/微软等精简列表；隐藏 Pro/登录/营销、AI 专家、账户侧栏等
+- 设置页 / 弹窗 UI 与 storage 裁剪（`src/overrides/`、`personal-storage-prune.js`、`apply-personal-profile.py`）
+- 构建时去掉 wasm / OCR / AIFW 等大目录，语言包仅保留 en + 简体中文
+- 可选 **`src/profile.local.json`** 写入 API Key（已 gitignore，参考 `profile.local.json.example`）
 
-## 隐私与数据安全
-
-翻译请求通过加密通道传输。在适用的官方翻译服务范围内，翻译内容不用于 AI 模型训练。内容处理与保留规则因功能及所选服务而异，涉及临时文件保留的功能会说明处理用途与删除规则。
-
-关于安全认证、数据处理方式，以及第三方服务和自定义 API 的适用范围，请参阅[信任中心](https://immersivetranslate.com/zh-Hans/security/)与[隐私政策](https://immersivetranslate.com/zh-Hans/docs/PRIVACY/)。
-
-## 开始使用
-
-[安装扩展](https://immersivetranslate.com/docs/installation/)，打开需要阅读的网页，点击翻译即可查看双语内容。不同翻译服务与进阶功能的可用范围，以产品内说明为准。
-
-使用帮助：[查看文档](https://immersivetranslate.com/docs/)
-
-问题与建议：[提交 Issue](https://github.com/immersive-translate/immersive-translate/issues) 或联系 [support@immersivetranslate.com](mailto:support@immersivetranslate.com)。
-
-## 关于这个仓库
-
-本仓库用于发布沉浸式翻译扩展的 [Release 版本](https://github.com/immersive-translate/immersive-translate/releases)，并通过 [GitHub Issues](https://github.com/immersive-translate/immersive-translate/issues) 收集和跟进用户反馈。
-
-[沉浸式翻译](https://immersivetranslate.com/)并非开源软件，本仓库**不包含沉浸式翻译的源代码**。旧版的[沉浸式翻译开源项目](https://github.com/immersive-translate/old-immersive-translate)已于 2023 年 1 月 17 日归档。
-
----
-
-## 本地自用构建（本机定制）
-
-私人仓库：[github.com/Sphinm/immersive-translate-personal](https://github.com/Sphinm/immersive-translate-personal)（仅含补丁与文档，不含 `dist`/`output`）。
-
-本目录在官方 Release 之上做了自用补丁（`src/scripts/`、`src/overrides/`）。**日常加载的是 `output/chrome`，不是 `dist/`**（`dist` 已弃用，可不保留）。
-
-### 目录约定
+## 目录
 
 | 路径 | 用途 |
 |------|------|
-| `vendor/chrome/` | 官方 Chrome ZIP 解压的**纯净上游**（不入库，升级时更新） |
-| `output/chrome/` | 构建产物，在 Chrome「加载已解压的扩展程序」选此目录 |
-| `src/overrides/` | 覆盖 manifest、HTML、CSS、storage 裁剪等 |
+| `vendor/Immersive-Translate-*.zip` | **入库**的已构建扩展，供下载 |
+| `vendor/chrome/` | 官方 ZIP 解压目录（不入库，可选） |
+| `output/chrome/` | **加载到 Chrome 的目录**（不入库） |
 | `src/scripts/build.sh` | 构建入口 |
-| `src/profile.local.json` | 可选：API Key / 默认服务等（见 `profile.local.json.example`） |
+| `src/overrides/` | manifest、HTML/CSS、background 入口等 |
+| `src/scripts/*.py` | 对 options/popup 等打包产物的字符串补丁 |
 
-### 首次或升级官方版本
+## 直接下载（已构建包）
 
-1. 在 [GitHub Releases](https://github.com/immersive-translate/immersive-translate/releases) 下载 `chrome-immersive-translate-<版本>.zip`。
-2. 解压到 **`vendor/chrome`**（该目录下直接是 `manifest.json` 等文件）。
-3. 执行：`./src/scripts/build.sh`
-4. `chrome://extensions` → 加载 **`output/chrome`** → 需要时点「重新加载」。
+1. 在仓库中取最新 **`vendor/Immersive-Translate-<版本>.zip`**（或 GitHub 上点进该文件 → Download）
+2. 解压到任意目录（根目录有 `manifest.json`）
+3. `chrome://extensions` → 开发者模式 →「加载已解压的扩展程序」→ 选解压目录
+4. 在扩展设置里配置自有翻译 API（包内**不含**你的 Key）
 
-### 只改 patch / override 后重建
+## 本地从官方包构建
 
-不改上游、只改了 `src/` 时：
+1. 从 [Releases](https://github.com/immersive-translate/immersive-translate/releases) 下载 `chrome-immersive-translate-<版本>.zip`
+2. 解压到 **`vendor/chrome`**（根目录即有 `manifest.json`）
+3. 可选：复制 `src/profile.local.json.example` → `src/profile.local.json` 并填写 Key
+4. 执行：`./src/scripts/build.sh`
+5. `chrome://extensions` → 开发者模式 → 加载 **`output/chrome`**；改补丁后点「重新加载」并刷新设置页
+
+## 日常维护
+
+只改了 `src/`、不换新官方包时：
 
 ```bash
 IMT_PATCH_ONLY=1 ./src/scripts/build.sh
@@ -73,7 +59,16 @@ IMT_PATCH_ONLY=1 ./src/scripts/build.sh
 ./src/scripts/build.sh --patch-only
 ```
 
-### 说明
+升级官方版本：用新版 ZIP 覆盖 `vendor/chrome` 后，再跑**完整** `build.sh`（不要用 patch-only）。
 
-- 构建会裁剪语言包、去掉 wasm/OCR/AIFW 等大目录，并注入自用默认配置。
-- `output/` 已在 `.gitignore` 中；若扩展表现异常，确认 Chrome 指向的是本仓库的 `output/chrome` 而非旧路径。
+### Git remote（本机）
+
+| remote | 指向 |
+|--------|------|
+| `origin` | [Sphinm/immersive-translate-personal](https://github.com/Sphinm/immersive-translate-personal) |
+| `upstream` | `immersive-translate/immersive-translate`（对照 Release，非推送目标） |
+
+## 延伸阅读
+
+- 官方功能与隐私说明：[immersivetranslate.com](https://immersivetranslate.com/) · [文档](https://immersivetranslate.com/docs/)
+- 商店安装与多平台：[官方安装文档](https://immersivetranslate.com/docs/installation/)（与自用解压加载无关）

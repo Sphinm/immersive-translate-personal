@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "沉浸式翻译（自用）",
-  "description": "基于官方 Chrome Release 的本地自用构建，补丁见 src/；加载目录 output/chrome",
-  "version": "1.35.4.1",
+  "name": "Immersive Translate",
+  "description": "Immersive Translate",
+  "version": "1.0.0",
   "default_locale": "en",
   "background": {
     "service_worker": "background.js"
