@@ -3,7 +3,7 @@
 在官方 **Chrome Release 包** 上打补丁，生成仅本地使用的扩展目录 `output/chrome`（扩展名：**Immersive Translate**，版本自 `1.0.0` 起独立编号）。
 
 - 私人仓库：[github.com/Sphinm/immersive-translate-personal](https://github.com/Sphinm/immersive-translate-personal)
-- 本仓含 `src/` 补丁与说明，以及可下载的 **`vendor/Immersive-Translate-*.zip`**；**不含**官方源码，**不含**本机构建目录 `output/`
+- 本仓含 `src/` 补丁与说明，以及可下载的 **`vendor/immersive-translate-*.zip`**；**不含**官方源码，**不含**本机构建目录 `output/`
 
 ## 和官方产品的关系
 
@@ -11,7 +11,7 @@
 |---|------|--------|
 | 产品 | [沉浸式翻译](https://immersivetranslate.com/) | 同一产品的**自用衍生包** |
 | 代码 | 闭源；[Release 仓](https://github.com/immersive-translate/immersive-translate) 发布 ZIP | 仅维护补丁脚本，不 fork 源码 |
-| 安装 | [商店 / 官方安装说明](https://immersivetranslate.com/docs/installation/) | 下载 **`vendor/Immersive-Translate-*.zip`** 解压后加载，或本地构建 **`output/chrome`** |
+| 安装 | [商店 / 官方安装说明](https://immersivetranslate.com/docs/installation/) | 下载 **`vendor/immersive-translate-*.zip`** 解压后加载，或本地构建 **`output/chrome`** |
 | 问题反馈 | [官方 Issues](https://github.com/immersive-translate/immersive-translate/issues) | 自用问题自行排查；产品 bug 仍走官方渠道 |
 
 **不是** GitHub 点 Fork 的那种仓库：没有共同 git 历史，不能给上游提 PR。流程是 **只读官方 ZIP → `build.sh` → 本地 `output/chrome`**。
@@ -27,7 +27,7 @@
 
 | 路径 | 用途 |
 |------|------|
-| `vendor/Immersive-Translate-*.zip` | **入库**的已构建扩展，供下载 |
+| `vendor/immersive-translate-*.zip` | **入库**的已构建扩展，供下载 |
 | `vendor/chrome/` | 官方 ZIP 解压目录（不入库，可选） |
 | `output/chrome/` | **加载到 Chrome 的目录**（不入库） |
 | `src/scripts/build.sh` | 构建入口 |
@@ -36,7 +36,7 @@
 
 ## 直接下载（已构建包）
 
-1. 在仓库中取最新 **`vendor/Immersive-Translate-<版本>.zip`**（或 GitHub 上点进该文件 → Download）
+1. 在仓库中取最新 **`vendor/immersive-translate-<版本>.zip`**（或 GitHub 上点进该文件 → Download）
 2. 解压到任意目录（根目录有 `manifest.json`）
 3. `chrome://extensions` → 开发者模式 →「加载已解压的扩展程序」→ 选解压目录
 4. 在扩展设置里配置自有翻译 API（包内**不含**你的 Key）
